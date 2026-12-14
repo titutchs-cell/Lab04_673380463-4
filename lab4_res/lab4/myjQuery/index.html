@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>myjQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: system-ui, "Sarabun", sans-serif; max-width: 760px; margin: 0 auto; padding: 1rem; line-height: 1.6; }
+    section { border: 1px solid #c9d6d2; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    button { margin: .2rem .2rem .2rem 0; padding: .35rem .8rem; cursor: pointer; }
+    .box { width: 120px; height: 60px; background: teal; color: #fff; display: flex; align-items: center; justify-content: center; margin-top: .5rem; }
+    .highlight { background: gold; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>myjQuery</h1>
+  <p>ตัวอย่างพื้นฐานของ jQuery: selector, DOM, class, event, effect และ animation</p>
+
+  <section id="s1">
+    <h2>1. Selector และ CSS</h2>
+    <p class="note">ย่อหน้า class="note"</p>
+    <p id="special">ย่อหน้า id="special"</p>
+    <ul><li>รายการ 1</li><li>รายการ 2</li><li>รายการ 3</li></ul>
+    <button id="b-class">เปลี่ยนสี .note</button>
+    <button id="b-id">ไฮไลต์ #special</button>
+    <button id="b-li">li ตัวที่ 2 เป็นสีแดง</button>
+  </section>
+
+  <section id="s2">
+    <h2>2. อ่านและเปลี่ยนเนื้อหา (text, html, val, attr)</h2>
+    <p id="msg">ข้อความเดิม</p>
+    <input id="name" type="text" placeholder="พิมพ์ชื่อ">
+    <button id="b-text">text()</button>
+    <button id="b-html">html()</button>
+    <button id="b-val">อ่านค่า val()</button>
+    <img id="pic" src="" alt="" width="40" hidden>
+  </section>
+
+  <section id="s3">
+    <h2>3. เพิ่ม/ลบ element (append, prepend, remove)</h2>
+    <ol id="list"><li>ข้อ A</li><li>ข้อ B</li></ol>
+    <button id="b-append">append</button>
+    <button id="b-prepend">prepend</button>
+    <button id="b-remove">ลบข้อสุดท้าย</button>
+  </section>
+
+  <section id="s4">
+    <h2>4. Class (addClass, removeClass, toggleClass)</h2>
+    <p id="cls">ข้อความนี้ใช้ทดสอบ class</p>
+    <button id="b-add">addClass</button>
+    <button id="b-rem">removeClass</button>
+    <button id="b-tog">toggleClass</button>
+  </section>
+
+  <section id="s5">
+    <h2>5. Event (click, hover, keyup)</h2>
+    <p id="hover">เอาเมาส์มาชี้ที่ข้อความนี้</p>
+    <input id="typing" type="text" placeholder="พิมพ์แล้วดูตัวนับ">
+    <span id="count">0</span> ตัวอักษร
+  </section>
+
+  <section id="s6">
+    <h2>6. Effect และ Animation</h2>
+    <div class="box" id="fx">กล่อง</div>
+    <button id="b-hide">hide</button>
+    <button id="b-show">show</button>
+    <button id="b-fade">fadeToggle</button>
+    <button id="b-slide">slideToggle</button>
+    <button id="b-anim">animate</button>
+  </section>
+
+  <section id="s7">
+    <h2>7. Chaining และ each</h2>
+    <p id="chain">ข้อความที่จะถูกเปลี่ยนเป็นลูกโซ่</p>
+    <button id="b-chain">chain</button>
+    <button id="b-each">each: แสดง li ใน console</button>
+  </section>
+
+  <script>
+    $(document).ready(function () {
+      // 1. Selector
+      $("#b-class").on("click", function () { $(".note").css("color", "teal"); });
+      $("#b-id").on("click", function () { $("#special").addClass("highlight"); });
+      $("#b-li").on("click", function () { $("#s1 li:nth-child(2)").css("color", "red"); });
+
+      // 2. Content
+      $("#b-text").on("click", function () { $("#msg").text("เปลี่ยนด้วย text()"); });
+      $("#b-html").on("click", function () { $("#msg").html("เปลี่ยนด้วย <b>html()</b>"); });
+      $("#b-val").on("click", function () { $("#msg").text("ค่าในช่อง: " + $("#name").val()); });
+
+      // 3. DOM
+      var n = 0;
+      $("#b-append").on("click", function () { $("#list").append("<li>เพิ่มท้าย " + (++n) + "</li>"); });
+      $("#b-prepend").on("click", function () { $("#list").prepend("<li>เพิ่มหน้า " + (++n) + "</li>"); });
+      $("#b-remove").on("click", function () { $("#list li:last").remove(); });
+
+      // 4. Class
+      $("#b-add").on("click", function () { $("#cls").addClass("highlight"); });
+      $("#b-rem").on("click", function () { $("#cls").removeClass("highlight"); });
+      $("#b-tog").on("click", function () { $("#cls").toggleClass("highlight"); });
+
+      // 5. Event
+      $("#hover").hover(
+        function () { $(this).css("background", "lightyellow"); },
+        function () { $(this).css("background", "none"); }
+      );
+      $("#typing").on("keyup", function () { $("#count").text($(this).val().length); });
+
+      // 6. Effect
+      $("#b-hide").on("click", function () { $("#fx").hide(400); });
+      $("#b-show").on("click", function () { $("#fx").show(400); });
+      $("#b-fade").on("click", function () { $("#fx").fadeToggle(500); });
+      $("#b-slide").on("click", function () { $("#fx").slideToggle(500); });
+      $("#b-anim").on("click", function () { $("#fx").animate({ width: "260px", height: "100px" }, 600); });
+
+      // 7. Chaining / each
+      $("#b-chain").on("click", function () {
+        $("#chain").text("เปลี่ยนข้อความแล้ว").css("color", "teal").addClass("highlight");
+      });
+      $("#b-each").on("click", function () {
+        $("#s1 li").each(function (i, el) { console.log(i + ": " + $(el).text()); });
+        alert("ดูผลใน Console (กด F12)");
+      });
+    });
+  </script>
+</body>
+</html>
